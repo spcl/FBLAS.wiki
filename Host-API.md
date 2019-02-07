@@ -55,7 +55,7 @@ The `platform` item is optional. For the moment being FBLAS support Arria 10 (`a
 
 
 
-### Generation of the OpenCL code
+## Generation of the OpenCL code
 
 To generate the OpenCL code, the user can invoke the code generator by passing as argument the JSON file containing the routine specifications:
 
@@ -66,7 +66,7 @@ The code generator will produce a set of OpenCL files (one per each routine) and
 
 If the user doesn't specify an output directory the files will be produced in `/tmp/`. If the input JSON file contains errors, the code generator will print proper error messages.
 
-### Compile the code for emulation or for full synthesis
+## Compile the code for emulation or for full synthesis
 
 At this point the user can compile the produced OpenCL code can be compiled according to by using the [Intel AOC compiler](https://www.intel.com/content/www/us/en/programmable/documentation/mwh1391807965224.html#mwh1391807943775)
 
@@ -79,7 +79,7 @@ where `board` indicates one of the target architecture presents into the machine
 For full synthesis (this could take hours) the user can invoke the command without the emulator flag:
 
 
-###  Write the host code
+##  Write the host code
 
 To use the compiled routines, the user has to write a host program that invokes them over the FPGA.
 FBLAS comes with a C++ host API that can be used for this purposes. It is a header-only library.
@@ -171,13 +171,13 @@ Considering the example of before, the routines invocation becomes:
 ```
 
 
-####How to compile the host code
+### How to compile the host code
 
 The host code can be compiled by using the `gcc` compiler. The user must provide proper compilation flags to include the `fblas_environment.hpp` header (present in the `include/` folder), the rapidjson library (under the folder `rapidjson/include`) as well as any other include and compilation flag required by the Intel AOC compiler (can be retrieved using the `aocl compile-config` and `aocl link-config` command line utilities).
 
 
 
-### JSON File specification
+## JSON File specification
 
 The JSON file provided by the user contains the specification of a set of routines.
 As explained each routine is identified by a set of mandatory and optional parameters.
