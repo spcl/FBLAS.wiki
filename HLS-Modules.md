@@ -101,3 +101,5 @@ To generate the OpenCL code, the user can invoke the code generator by passing a
 ```
 [user@host fblas]$ bin/modules_generator routines.json [output directory]
 ```
+
+The code generator will produce a set of OpenCL files (one per each routine/helpers) that can be used inside other HLS programs or compiled.
