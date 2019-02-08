@@ -1,3 +1,4 @@
+The Host API of FBLAS enable a programmer to offload the execution of a numerical routine to the FPGA directly from an host program.
 
 As common in the FPGA scenario, a program that uses FBLAS routines will be constituted by two parts:
 the FPGA programming bitstream(s), and the host program that manages the application and lunch FBLAS routines over the FPGA.
