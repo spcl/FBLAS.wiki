@@ -5,7 +5,7 @@ the FPGA programming bitstream(s), and the host program that manages the applica
 
 To obtain these, the user should go through the following steps:
 
- 1. Specify the routines that will be executed;
+ 1. [Specify the routines that will be executed;](#specify-the-routines)
  2. Generate the OpenCL code using the _host code generator_;
  3. Compile the code for emulation or for full synthesis;
  4. Write the host code
