@@ -6,9 +6,9 @@ the FPGA programming bitstream(s), and the host program that manages the applica
 To obtain these, the user should go through the following steps:
 
  1. [Specify the routines that will be executed;](#specify-the-routines)
- 2. Generate the OpenCL code using the _host code generator_;
- 3. Compile the code for emulation or for full synthesis;
- 4. Write the host code
+ 2. [Generate the OpenCL code using the _host code generator_;](#generation-of-the-opencl-code)
+ 3. [Compile the code for emulation or for full synthesis;](#compile-the-code-for-emulation-or-for-full-synthesis)
+ 4. [Write the host code.](#write-the-host-code)
 
 *Please note:* in the following, all commands are executed inside the `FBLAS` base folder.
 
