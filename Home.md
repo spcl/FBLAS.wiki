@@ -4,8 +4,8 @@
 
 It contains useful information on how:
 
-* using the Host API: [link](https://github.com/spcl/FBLAS/wiki/Ho
+* using the Host API: [link](https://github.com/spcl/FBLAS/wiki/Host-API)
 * using HLS Modules: [link](https://github.com/spcl/FBLAS/wiki/HLS-Modules) 
-st-API)
+
 
 
