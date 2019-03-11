@@ -93,7 +93,7 @@ Similarly to the **host code generator**, each routine is characterized by diffe
     *  *functional* properties, specify the logic of the routine. These are usually BLAS parameters or specification about the incoming data. In the example, the matrix A is received in tiles by row and elements by row
     *  *non-functional* properties, affect the performance of the routine. For example, the `width` properties specify the spatial parallelism that will be used.
 
-For the helpers, the user must indicate the `type` (currently supported `read vector x`, `read vector y`, `write scalar`, `write vector`, `read matrix`, `write matrix), the channel name on which they send/receive data (must match the channel used by the routine module), and, in the case of helpers that operate on matrices, the ordering of tiles and elements. In the example, there are specified all the helpers needed by the `gemv` module. 
+For the helpers, the user must indicate the `type` (currently supported `read vector x`, `read vector y`, `write scalar`, `write vector`, `read matrix`, `write matrix`), the channel name on which they send/receive data (must match the channel used by the routine module), and, in the case of helpers that operate on matrices, the ordering of tiles and elements. In the example, there are specified all the helpers needed by the `gemv` module. 
 
 
 To generate the OpenCL code, the user can invoke the code generator by passing as argument the JSON file containing the routine specifications:
