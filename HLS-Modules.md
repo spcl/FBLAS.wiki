@@ -94,6 +94,7 @@ Similarly to the **host code generator**, each routine is characterized by diffe
     *  *non-functional* properties, affect the performance of the routine. For example, the `width` properties specify the spatial parallelism that will be used.
 
 For the helpers, the user must indicate the `type` (currently supported `read vector x`, `read vector y`, `write scalar`, `write vector`, `read matrix`, `write matrix`), the channel name on which they send/receive data (must match the channel used by the routine module), and, in the case of helpers that operate on matrices, the ordering of tiles and elements. In the example, there are specified all the helpers needed by the `gemv` module. 
+Optionally, the user can specify also the width of the helper thread. _This must match the width of the receiving module_, otherwise unrolling can be prevented.
 
 
 To generate the OpenCL code, the user can invoke the code generator by passing as argument the JSON file containing the routine specifications:
