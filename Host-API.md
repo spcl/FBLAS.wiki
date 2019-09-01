@@ -54,7 +54,11 @@ The meaning of all the properties, as well as the list of the mandatory and opti
 
 The `platform` item is optional. For the moment being FBLAS support Arria 10 (`arria 10`) and Stratix 10 (`stratix 10`) FPGA families. If unspecified, Stratix 10 is assumed as target architecture.
 
+### Systolic array for GEMM
 
+FBLAS allows the user to generate a systolic array based-implementation for GEMM. As this is still an *experimental* feature, to generate the systolic array the user has to add the JSON parameter `"systolic`: true` to her configuration file. 
+
+Please notice that, being implemented as an infinite loop, the systolic implementation can be called once (per FPGA reprogramming) and the parameters can not be changed. Therefore we suggest using this version only for designs in which the GEMM has to scale across all the chip.
 
 ## Generation of the OpenCL code
 
