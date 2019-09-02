@@ -56,9 +56,9 @@ The `platform` item is optional. For the moment being FBLAS support Arria 10 (`a
 
 ### Systolic array for GEMM
 
-FBLAS allows the user to generate a systolic array based-implementation for GEMM. As this is still an *experimental* feature, to generate the systolic array the user has to add the JSON parameter `"systolic`: true` to her configuration file. 
+FBLAS allows the user to generate a systolic array based-implementation for GEMM. **Please note**: this is still an *experimental* feature, subject to further improvements. To generate the systolic array the user has to add the JSON parameter `"systolic": true` to her configuration file. 
 
-Please notice that, being implemented as an infinite loop, the systolic implementation can be called once (per FPGA reprogramming) and the parameters can not be changed. Therefore we suggest using this version only for designs in which the GEMM has to scale across all the chip.
+Being implemented as an infinite loop, the systolic implementation can be called once (per FPGA reprogramming) and the parameters can not be changed. Therefore we suggest using this version only for designs in which the GEMM has to scale across all the chip.
 
 ## Generation of the OpenCL code
 
