@@ -12,7 +12,7 @@ In the following, we will describe basic composition rule that will help program
 A numerical computation implemented with FBLAS can be seen as a  *module directed acyclic graph* (MDAG), in which vertices are hardware modules, and edges represent data streamed between modules.
 Source and sink vertices are *interface modules*, that are responsible for off-chip (device RAM) memory accesses.
 
-Each HLS module interface, is defined by the number of elements consumed and produced at its inputs and outputs, together with information about supported tiling schema (all this information are currently available in the Module documentation, in doxygen format).
+Each HLS module interface, is defined by the number of elements consumed and produced at its inputs and outputs, together with information about supported tiling schema (all this information are currently available in the Module documentation, in doxygen format, and in the wikipage [Streaming Interface](https://github.com/spcl/FBLAS/wiki/Streaming-Interface-of-HLS-modules)).
 
 We consider an MDAG to be *valid* if it expresses a composition that will terminate, i.e., it does not stall forever, i.e. the module is not blocked because its output channel is full or an input channel is empty.
 
