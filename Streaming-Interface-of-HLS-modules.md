@@ -2,7 +2,9 @@ Each HLS module is implemented in one or multiple versions, currently stored in 
 Each module receives and produces data using FIFO buffers (Intel channels). The interface (i.e. how data is received/produced, which tiling schema is supported, etc.), *is described in the header of the corresponding implementation file*.
 To favor *composability*, level-2 and level-3 HLS modules are proposed in different versions, capturing different tiling schema/input parameters. 
 
-In the following, we report the main details of the HLS modules interfaces (_Work In Progress_).
+In the following, we report the main details of the HLS modules interfaces.
+
+*Please Note: this page is a Work In Progress*
 
 ## Level-1
 
