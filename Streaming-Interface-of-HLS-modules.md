@@ -1,5 +1,5 @@
 Each HLS module is implemented in one or multiple versions, currently stored in the `blas/` folder.
-Each module receives and produces data using FIFO buffers (Intel channels). The interface (i.e. how data is received/produced, which tiling schema is supported, etc.), is described in the header of the corresponding implementation file.
+Each module receives and produces data using FIFO buffers (Intel channels). The interface (i.e. how data is received/produced, which tiling schema is supported, etc.), *is described in the header of the corresponding implementation file*.
 To favor *composability*, level-2 and level-3 HLS modules are proposed in different versions, capturing different tiling schema/input parameters. 
 
 In the following, we report the main details of the HLS modules interfaces (_Work In Progress_).
@@ -42,9 +42,9 @@ In the following, we report the main details of the HLS modules interfaces (_Wor
  - or y := alpha*A**T*x + beta*y,
 where A is an NxM matrix. 
 
-This modules is realed in two versions (v1 and v2).
+This module is released in two versions (v1 and v2).
 
-**Input**: Data is received from three different channels (`CHANNEL_VECTOR_X`, `CHANNEL_VECTOR_Y`
+**Input:**: Data is received from three different channels (`CHANNEL_VECTOR_X`, `CHANNEL_VECTOR_Y`
     and `CHANNEL_MATRIX A`). Input data must be padded with zeros according to 
     the reference tile sizes (`TILE_N` and `TILE_M`).
 
@@ -56,12 +56,31 @@ Version 1:
     
 Version 2:
 
-- `A` is Transposed, tiles received by columns, elements in tile are sent row-by-row. The input vector `x` (`M` elements) must be entirely sent `M/TILE_M` times
+- `A` is Transposed, tiles received by columns, tile elements are sent row-by-row. The input vector `x` (`M` elements) must be entirely sent `M/TILE_M` times
 
-- `A` is Non Transposed, tiles are received by rows, elements in tile are sent columns-by-column. The input vector `x` (`M` elements) must be entirely sent `N/TILE_N times`
+- `A` is Non Transposed, tiles are received by rows, tile elements are sent columns-by-column. The input vector `x` (`M` elements) must be entirely sent `N/TILE_N times`
 
-**Output** Result is streamed in the output channel `CHANNEL_VECTOR_OUT` as soon as it is available.
+**Output:** Result is streamed in the output channel `CHANNEL_VECTOR_OUT` as soon as it is available.
 
+### GER
 
+**Description:** GER computes `A := alpha*x*y**T` + A, where `A` is a `NxM` matrix, `x` is an N-element vector, `y` is an M-element vector, `alpha` is a scalar.
+
+This module is released in 4 different versions.
+
+**Input:** Data is received from three different channels (`CHANNEL_VECTOR_X`, `CHANNEL_VECTOR_Y`
+    and `CHANNEL_MATRIX A`). Input data must be padded with zeros according to 
+    the reference tile sizes (`TILE_N` and `TILE_M`).
+
+Version 1: `A` is received in tiles of size `TILE_N x TILE_M` by rows, tile elements are sent row-by-row. The input vector `y` must be sent `N/TILE_N` times. Input vector `x` is read once.
+
+Version 2: `A` is received in tiles of size `TILE_N x TILE_M` by columns, tile elements are sent column-by-column. The input vector `x` must be sent `M/TILE_M` times. Input vector `y` is read once.        
+
+Version 3: `A` is received in tiles of size `TILE_N x TILE_M` by columns, tile elements are sent row-by-row. The input vector `x` must be sent `M/TILE_M` times. Input vector `y` is read once.    
+
+Version 4: `A` is received in tiles of size `TILE_N x TILE_M` by row, tile elements are sent column-by-column. The input vector `y` must be sent `N/TILE_N` times. Input vector `x` is read once.    
+
+**Output:** Result is streamed in an output channel `CHANNEL_MATRIX_OUT`, tile by tile as soon as it is available,
+    respecting the same order of arrival of the input matrix
     
 
