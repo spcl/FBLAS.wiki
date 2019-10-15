@@ -85,4 +85,24 @@ Version 4: `A` is received in tiles of size `TILE_N x TILE_M` by row, tile eleme
 **Output:** Result is streamed in an output channel `CHANNEL_MATRIX_OUT`, tile by tile as soon as it is available,
     respecting the same order of arrival of the input matrix
     
+## Level-3
 
+### GEMM
+
+**Description:**  implements matrix-matrix multiplication with accumulation. The implementation adopt a two level of tiling: the outermost for the memory (size `MTILE x MTILE`) and the innermost for the computation (`CTILE_ROWS x CTILE_COLS`).
+
+**Input:** Matrix `A` has size `NxK` and arrives through channel `CHANNEL_MATRIX_A`. 
+For each outer tile (`MTILE x MTILE` size), inner blocks are received one after the other
+The entire outer tile-row (`MTILE x K`) is sent a number of times equal to the number of
+outer tiles in matrix `B` (check `helpers/read_matrix_a_notrans_gemm.cl` for an example).
+
+Matrix `B` is received through channel `CHANNEL_MATRIX_B`. For each outer tile, inner blocks are received one of the other. Each  outer tile row is sent multiple times (check `helpers/read_matrix_b_notrans_gemm.cl` for an example)
+
+In both cases, input data must be padded to zeros according to the reference tile size `MTILE`. 
+
+**Output:** The kernel computes the matrix `C` in tiles by rows, row streamed.
+    The results are sent in the channel `CHANNEL_MATRIX_OUT`. Accumulation must be performed on the receiving kernel (check `helpers/write_matrix_gemm.cl` for an example).
+
+   
+
+**Additional notes: ** a similar interface is used for the systolic implementation
